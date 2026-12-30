@@ -1,0 +1,22 @@
+name: Rift compatibility check
+description: Compare two local OpenAPI files and write a Markdown job summary.
+inputs:
+  before:
+    description: Baseline spec, relative to the workspace
+    required: true
+  after:
+    description: Candidate spec, relative to the workspace
+    required: true
+  fail-on:
+    description: "Threshold (breaking, review, never)"
+    default: breaking
+runs:
+  using: composite
+  steps:
+    - name: Check contract
+      shell: bash
+      env:
+        BASE_SPEC: ${{ inputs.before }}
+        NEW_SPEC: ${{ inputs.after }}
+        THRESHOLD: ${{ inputs.fail-on }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"

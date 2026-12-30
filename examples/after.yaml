@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Orbit Payments
+  version: 2.0.0
+paths:
+  /payments:
+    get:
+      operationId: listPayments
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Page of payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Payment' }
+        '429': { description: Rate limited }
+    post:
+      operationId: submitPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency]
+              properties:
+                amount: { type: integer, minimum: 1 }
+                currency: { type: string, enum: [USD, EUR] }
+      responses:
+        '201': { description: Created }
+  /balances:
+    get:
+      operationId: getBalance
+      responses:
+        '200': { description: Current balance }
+components:
+  schemas:
+    Payment:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [pending, paid, refunded] }
+        receipt: { type: string }

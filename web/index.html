@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift — OpenAPI change review</title><style>/*STYLE*/</style></head>
+<body>
+<aside>
+<header><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><path fill="currentColor" d="M1 2h26L14 15H1zM33 32H7l13-13h13z"/></svg>Rift<small>v0.1</small></header>
+<div class="side">
+<div class="row"><h2>API documents</h2><button id="swap" title="Reverse comparison" aria-label="Reverse comparison" data-icon="swap"></button></div>
+<div id="inputs"></div>
+<button id="run" class="positive" data-icon="arrow">Compare specs</button>
+<button id="example" data-icon="reset">Restore example</button>
+<div id="error" role="alert" hidden></div>
+</div>
+<footer><button id="guide" data-icon="book">How Rift works</button><button id="cli" data-icon="terminal">Run in CI</button><div class="private" data-icon="lock">Local only · No uploads</div></footer>
+</aside>
+<main>
+<nav><span data-icon="layers">Workspace</span><b>/</b>Change review<div class="grow"></div><button id="export" data-icon="export" disabled>Export report</button></nav>
+<section>
+<div class="title"><h1 id="name">Change review</h1><span id="tag">Sample data</span></div>
+<div id="versions"></div>
+<div id="summary" aria-label="Filter changes by severity"></div>
+<div class="bar"><label data-icon="search"><input type="search" id="search" aria-label="Search changes" placeholder="Search endpoints, fields, rules…"><kbd>/</kbd></label><button id="expand" data-icon="expand">Expand all</button></div>
+<div id="results" aria-live="polite"></div>
+<div class="end">Rift checks common compatibility rules. <button id="limits">See coverage</button></div>
+</section>
+</main>
+<dialog><form method="dialog"><h2 id="dialogTitle"></h2><button data-icon="close" aria-label="Close"></button></form><div id="body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script>/*SCRIPT*/</script>
+</body></html>
